@@ -1,6 +1,6 @@
 /* Gör PoLaris tillgänglig offline. Bara appens egna filer sparas här, aldrig användarens data.
    VERSION sätts av tools/release.mjs. Alla filer byts samtidigt, så gammal och ny kod blandas aldrig. */
-const VERSION = '2.3.0-c1e44c4e';
+const VERSION = '2.3.1-e6c72df9';
 const PREFIX = 'polaris-',
   CACHE = PREFIX + VERSION;
 const FILES = [

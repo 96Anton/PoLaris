@@ -409,7 +409,7 @@
               .join('')}</div>${
               s.overflow.length
                 ? `<section class="panel" style="margin-top:14px">
-                  <h2>Får inte plats</h2>${s.overflow.map(o => ui.taskRow(o.t, {extra: `<span class="small warnc">${esc(o.why)}</span>`})).join('')}</section>`
+                  <h2>Får inte plats</h2>${s.overflow.map(o => ui.taskRow(o.t, {why: o.why})).join('')}</section>`
                 : ''
             }
             <section class="panel" style="margin-top:14px">

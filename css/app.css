@@ -254,6 +254,11 @@ code {
   font-family: var(--mono);
   overflow-wrap: anywhere;
 }
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
 table {
   border-collapse: collapse;
   width: 100%;
@@ -770,9 +775,10 @@ details.why p {
   margin: 4px 0 0;
 }
 
+/* Sidokolumnerna får aldrig ta så mycket plats att rubriken kläms ihop. Lång text hör hemma i .meta under rubriken. */
 .item {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: fit-content(38%) minmax(0, 1fr) fit-content(45%);
   gap: 2px 10px;
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
@@ -797,6 +803,15 @@ details.why p {
 .card .t:hover {
   color: var(--accText);
   text-decoration: underline;
+}
+.item > a,
+.item > .lnk,
+.item > span:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+.item .chip,
+.item button.sm {
+  white-space: nowrap;
 }
 .item .meta {
   grid-column: 2 / -1;
@@ -1296,6 +1311,7 @@ p.more {
   margin: 2px 0;
   text-align: left;
   white-space: normal;
+  overflow-wrap: anywhere;
   border-radius: 12px;
 }
 .node {

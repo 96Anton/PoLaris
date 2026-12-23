@@ -63,6 +63,7 @@
     const p = t.pid ? PL.get(t.pid) : null;
     const blk = M.blocked(t);
     const meta = [
+      o.why ? `<span class="warnc">${esc(o.why)}</span>` : '',
       p ? esc(p.name) : '',
       t.effort ? u.hrs(M.plannedEffort(t)) : '',
       t.owner && t.owner !== 'Du' ? `@${esc(t.owner)}` : '',

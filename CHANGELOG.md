@@ -1,5 +1,9 @@
 # Versioner
 
+## 2.3.1 – 2026-12-23
+
+- Rättat: namn på projektmodeller kunde klämmas ihop till en bokstav per rad på mobilen. Samma fel är åtgärdat i veckoplanen, möten, intressenter och portföljen.
+
 ## 2.3.0 – 2026-12-23
 
 **Första gången**

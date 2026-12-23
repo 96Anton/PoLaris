@@ -508,7 +508,7 @@
             .sort((a, b) => b.date.localeCompare(a.date))
             .slice(0, 15);
           const row = m =>
-            `<div class="item"><span class="small mut">${u.fmtL(m.date)} ${esc(m.time || '')}</span><a href="#mote-${m.id}" class="b">${esc(m.title)}</a><span class="small mut">${esc(m.status)}</span><span class="meta">${esc((m.people || []).map(M.pername).join(', '))}${m.notes && m.status === 'Genomfört' ? ' · protokoll finns' : ''}</span></div>`;
+            `<div class="item"><span class="small mut">${u.fmtL(m.date)} ${esc(m.time || '')}</span><a href="#mote-${m.id}" class="b">${esc(m.title)}</a><span></span><span class="meta">${[(m.people || []).map(M.pername).join(', '), m.status === 'Planerat' ? '' : m.status, m.notes && m.status === 'Genomfört' ? 'protokoll finns' : ''].filter(Boolean).map(esc).join(' · ')}</span></div>`;
           return `<div class="row sp sec">
             <h1>Möten</h1>
             <div class="row"><button data-a="importIcs">Importera från Outlook (.ics)</button><button class="pri" data-a="new" data-t="meeting">Nytt möte</button></div></div>

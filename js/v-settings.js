@@ -702,10 +702,10 @@
         `<div class="g2">
           <section class="panel">
           <div class="row sp">
-          <h2>Projektmodeller</h2><button class="sm" data-a="modelEdit" data-id="">+ Ny</button></div>${S.config.models.map(m => `<div class="item"><span></span><button class="t" data-a="modelEdit" data-id="${m.id}">${esc(m.name)}</button><span class="small mut">${m.phases.map(p => esc(p.name)).join(' → ')}</span></div>`).join('')}</section>
+          <h2>Projektmodeller</h2><button class="sm" data-a="modelEdit" data-id="">+ Ny</button></div>${S.config.models.map(m => `<div class="item"><span></span><button class="t" data-a="modelEdit" data-id="${m.id}">${esc(m.name)}</button><span></span><span class="meta">${m.phases.map(p => esc(p.name)).join(' → ')}</span></div>`).join('')}</section>
           <section class="panel">
           <div class="row sp">
-          <h2>Projektmallar</h2><button class="sm" data-a="tplEdit" data-id="">+ Ny</button></div>${S.config.templates.map(t => `<div class="item"><span></span><button class="t" data-a="tplEdit" data-id="${t.id}">${esc(t.name)}</button><span class="small mut">${t.deliverables.length} lev · ${t.tasks.length} akt</span></div>`).join('')}</section></div>
+          <h2>Projektmallar</h2><button class="sm" data-a="tplEdit" data-id="">+ Ny</button></div>${S.config.templates.map(t => `<div class="item"><span></span><button class="t" data-a="tplEdit" data-id="${t.id}">${esc(t.name)}</button><span></span><span class="meta">${u.n(t.deliverables.length, 'leverans', 'leveranser')} · ${u.n(t.tasks.length, 'aktivitet', 'aktiviteter')}</span></div>`).join('')}</section></div>
           <section class="panel">
           <h2>Rapportmallar per mottagare</h2>${Object.entries(S.config.reportTpl)
             .map(([k, v]) => `<div class="small"><b>${esc(k)}:</b> ${esc(v.tone)} · ${v.sections.join(', ')}</div>`)

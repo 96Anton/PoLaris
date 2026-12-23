@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const PL = (window.PL = window.PL || {});
-  PL.VERSION = '2.3.0';
+  PL.VERSION = '2.3.1';
 
   /* ---------- Verktyg ---------- */
   const u = (PL.u = {});

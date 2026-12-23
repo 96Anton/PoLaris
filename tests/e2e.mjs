@@ -1011,6 +1011,93 @@ test('Tidsvinst: uträkningen stämmer och går att ändra', async () => {
   assert((await sum()) === before, 'återställning');
 });
 
+/* Letar efter text som klämts ihop, bryts mitt i ett ord eller ligger ovanpå annan text */
+const broken = () => {
+  const out = [],
+    vis = e => e.checkVisibility({visibilityProperty: true, opacityProperty: true}),
+    root = [...document.querySelectorAll('dialog[open]')].pop() || document.querySelector('#main');
+  const w = document.createTreeWalker(root, 4);
+  let n;
+  const boxes = [];
+  while ((n = w.nextNode())) {
+    const s = n.textContent.trim(),
+      p = n.parentElement;
+    if (!s || !vis(p) || p.closest('.sr,option,textarea,svg,script,style')) continue;
+    const r = document.createRange();
+    r.selectNodeContents(n);
+    const rs = [...r.getClientRects()]
+      .map(b => {
+        let q = {left: b.left, right: b.right, top: b.top, bottom: b.bottom};
+        for (let e = p; e && e !== document.body; e = e.parentElement) {
+          const c = getComputedStyle(e);
+          if (c.overflowX !== 'visible' || c.overflowY !== 'visible') {
+            const k = e.getBoundingClientRect();
+            q = {
+              left: Math.max(q.left, k.left),
+              right: Math.min(q.right, k.right),
+              top: Math.max(q.top, k.top),
+              bottom: Math.min(q.bottom, k.bottom)
+            };
+          }
+        }
+        return {...q, width: q.right - q.left, height: q.bottom - q.top};
+      })
+      .filter(b => b.width > 1 && b.height > 4);
+    if (!rs.length) continue;
+    const lines = new Set(rs.map(b => Math.round(b.top))).size,
+      longest = Math.max(...s.split(/\s+/).map(x => x.length));
+    if (lines >= 3 && s.length / lines < 5) out.push(['klämd', s.slice(0, 50), lines]);
+    else if (lines > s.split(/[\s/-]+/).length && longest < 16) out.push(['bryts mitt i ord', s.slice(0, 50), lines]);
+    rs.forEach(b => boxes.push([b, n, s]));
+  }
+  for (let i = 0; i < boxes.length; i++)
+    for (let j = i + 1; j < boxes.length; j++) {
+      const [a, x, s] = boxes[i],
+        [b, y, t] = boxes[j];
+      if (x === y || x.parentElement.closest('.sticky') || y.parentElement.closest('.sticky')) continue;
+      const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left),
+        oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ox > 3 && oy > Math.min(a.height, b.height) * 0.45)
+        out.push(['ligger över', s.slice(0, 30) + ' / ' + t.slice(0, 30), Math.round(ox)]);
+    }
+  return out;
+};
+test('Text: inget kläms ihop eller ligger på varandra, inte ens med långa namn', async () => {
+  const {page} = await open({viewport: {width: 360, height: 780}, isMobile: true, hasTouch: true});
+  await sample(page);
+  const bad = [];
+  const look = async where => {
+    for (const x of await page.evaluate(broken)) bad.push(`${where}: ${x.join(' · ')}`);
+  };
+  for (const long of [false, true]) {
+    await page.evaluate(more => {
+      PL.st.S.settings.level = 'avancerad';
+      if (!more) return;
+      const tail = ' med fastighetsautomationsövervakning och tillträdesbehörigheter';
+      PL.COLLS.forEach(c => PL.all(c).forEach(o => ['title', 'name', 'text'].forEach(k => o[k] && (o[k] += tail))));
+      PL.st.S.config.models.forEach(m => (m.name += tail));
+    }, long);
+    for (const v of await page.evaluate(() => Object.keys(PL.views).filter(x => x !== 'start'))) {
+      await page.evaluate(x => {
+        const coll = {projekt: 'projects', person: 'people', mote: 'meetings', andring: 'changes', tjanst: 'services'}[x];
+        PL.ui.go(x, coll && PL.all(coll)[0].id);
+      }, v);
+      await page.waitForTimeout(30);
+      const n = await page.locator('#main .tabs button').count();
+      for (let i = 0; i < Math.max(n, 1); i++) {
+        await page.evaluate(k => {
+          const b = document.querySelectorAll('#main .tabs button')[k];
+          if (b) b.click();
+        }, i);
+        await page.waitForTimeout(30);
+        await page.evaluate(() => document.querySelectorAll('#main details').forEach(d => (d.open = true)));
+        await look(`${v}${n ? ` flik ${i + 1}` : ''}${long ? ' (långa namn)' : ''}`);
+      }
+    }
+  }
+  assert(!bad.length, `${bad.length} fel\n    ${bad.slice(0, 12).join('\n    ')}`);
+});
+
 test('Mörkt är standard, även före upplåsning, och valet följer med', async () => {
   const {page} = await open();
   assert((await page.getAttribute('html', 'class')).includes('t-dark'), 'inte mörkt vid första starten');
