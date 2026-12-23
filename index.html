@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://graph.microsoft.com https://login.microsoftonline.com https://*.openai.azure.com http://localhost:11434 http://127.0.0.1:11434; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>PoLaris</title>
+    <meta
+      name="description"
+      content="Lokalt projektkontor för projektledare inom digitalisering och ITSM i offentlig sektor. Fånga, prioritera, planera, styra och rapportera. All data stannar krypterad på din enhet."
+    />
+    <meta name="theme-color" content="#0f1626" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <script src="js/look.js"></script>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Hoppa till innehållet</a>
+    <div id="app">
+      <aside id="rail">
+        <a href="#hem" class="brand" aria-label="PoLaris, till Hem"
+          ><span class="ln"><span class="hi">P</span>o</span><span class="ln"><span class="hi">L</span>aris</span></a
+        >
+        <nav id="side" aria-label="Huvudmeny"></nav>
+      </aside>
+      <div id="page">
+        <header id="top">
+          <a href="#hem" class="brand" aria-label="PoLaris, till Hem"
+            ><span class="ln"><span class="hi">P</span>o</span><span class="ln"><span class="hi">L</span>aris</span></a
+          >
+          <form id="cap" class="cap" autocomplete="off" aria-label="Fånga">
+            <span class="capic" data-icon="plus"></span>
+            <input
+              id="capIn"
+              placeholder="Fånga något…"
+              aria-label="Fånga en uppgift eller ett möte"
+              aria-describedby="capPrev"
+              enterkeyhint="done"
+            />
+            <button
+              type="button"
+              id="capMany"
+              class="ghost ico"
+              data-a="cards"
+              title="Flera rader: ett eller flera kort"
+              aria-label="Flera rader: ett eller flera kort"
+              data-icon="rows"
+            ></button>
+            <button class="pri" type="submit">Fånga</button>
+          </form>
+          <div class="tools">
+            <button
+              id="bSearch"
+              class="ghost ico"
+              title="Sök och kommandon (Ctrl+K)"
+              aria-label="Sök och kommandon"
+              data-icon="search"
+            ></button>
+            <button id="bUndo" class="ghost ico" title="Ångra (Ctrl+Z)" aria-label="Ångra" data-icon="undo"></button>
+            <button id="bFocus" class="ghost ico" title="Fokusläge (F)" aria-label="Fokusläge" data-icon="focus"></button>
+            <button id="bLock" class="ghost ico" title="Lås appen" aria-label="Lås appen" data-icon="lock" hidden></button>
+          </div>
+          <div id="capPrev" class="prev" aria-live="polite"></div>
+        </header>
+        <aside id="tip" aria-live="polite" aria-label="Tips" hidden></aside>
+        <div id="content">
+          <nav id="subnav" aria-label="Inställningar" hidden></nav>
+          <div id="banners" aria-live="polite"></div>
+          <nav id="crumbs" class="crumbs" aria-label="Du är här"></nav>
+          <main id="main" tabindex="-1">
+            <p class="mut">Startar PoLaris…</p>
+            <noscript><p>PoLaris kräver JavaScript.</p></noscript>
+          </main>
+        </div>
+      </div>
+      <nav id="mbar" aria-label="Snabbmeny">
+        <a href="#hem" data-icon="home"><span>Hem</span></a>
+        <a href="#inkorg" data-icon="inbox"><span>Inkorg</span><b id="mInbox" class="n" hidden></b></a>
+        <button id="mCap" class="pri" aria-label="Fånga" data-icon="plus"></button>
+        <a href="#idag" data-icon="today"><span>Idag</span></a>
+        <a href="#meny" data-icon="menu"><span>Mer</span></a>
+      </nav>
+    </div>
+    <div id="focus" role="dialog" aria-modal="true" aria-label="Fokusläge" hidden></div>
+    <div id="lock" hidden></div>
+    <dialog id="dlg" aria-labelledby="dlgT">
+      <div class="dhd">
+        <h2 id="dlgT"></h2>
+        <button class="ghost ico" id="dlgX" aria-label="Stäng" data-icon="close"></button>
+      </div>
+      <div class="dbd" id="dlgB"></div>
+      <div class="dft" id="dlgF"></div>
+    </dialog>
+    <dialog id="ask" aria-labelledby="askT">
+      <div class="dhd"><h2 id="askT"></h2></div>
+      <div class="dbd" id="askB"></div>
+      <div class="dft" id="askF"></div>
+    </dialog>
+    <dialog id="pal" aria-label="Sök och kommandon">
+      <div class="palhd">
+        <input
+          id="palIn"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="palL"
+          aria-autocomplete="list"
+          placeholder="Sök allt eller skriv ett kommando…"
+          aria-label="Sök"
+        /><button class="ghost ico" id="palX" aria-label="Stäng sökningen" data-icon="close"></button>
+      </div>
+      <div id="palL" role="listbox" aria-label="Träffar"></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <input type="file" id="fileIn" hidden />
+    <script src="js/core.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/model.js"></script>
+    <script src="js/parse.js"></script>
+    <script src="js/privacy.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/guard.js"></script>
+    <script src="js/v-capture.js"></script>
+    <script src="js/v-cards.js"></script>
+    <script src="js/v-plan.js"></script>
+    <script src="js/v-projects.js"></script>
+    <script src="js/v-itsm.js"></script>
+    <script src="js/v-people.js"></script>
+    <script src="js/v-comms.js"></script>
+    <script src="js/v-triage.js"></script>
+    <script src="js/v-forecast.js"></script>
+    <script src="js/v-home.js"></script>
+    <script src="js/v-insights.js"></script>
+    <script src="js/v-integrations.js"></script>
+    <script src="js/v-settings.js"></script>
+    <script src="js/v-tips.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

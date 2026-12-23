@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "PoLaris",
+  "short_name": "PoLaris",
+  "description": "Lokalt projektkontor för projektledare inom digitalisering och ITSM",
+  "lang": "sv",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1626",
+  "theme_color": "#0f1626",
+  "categories": ["productivity", "business"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ],
+  "shortcuts": [
+    {
+      "name": "Fånga något",
+      "short_name": "Fånga",
+      "url": "./index.html#fanga=",
+      "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]
+    },
+    {"name": "Dagens plan", "short_name": "Idag", "url": "./index.html#idag", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Inkorg", "url": "./index.html#inkorg", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ],
+  "share_target": {
+    "action": "./dela",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {"title": "title", "text": "text", "url": "url"}
+  }
+}

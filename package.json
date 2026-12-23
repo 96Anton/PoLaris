@@ -1,0 +1,20 @@
+{
+  "name": "polaris",
+  "version": "2.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Lokalt projektkontor för projektledare inom digitalisering och ITSM",
+  "scripts": {
+    "check": "eslint js sw.js tools tests && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node tests/e2e.mjs",
+    "release": "npm run format && node tools/release.mjs && npm run check && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.0.0",
+    "globals": "^17.0.0",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.0"
+  }
+}
